@@ -124,10 +124,8 @@ export function ProjectEditForm({ projectId, initialData }: ProjectEditFormProps
 
               {/* Description */}
               <div className="sm:col-span-2">
-                <label htmlFor="edit-description" className="mb-1.5 block text-sm font-medium">
-                  {tc("description")}
-                </label>
                 <FormTextarea
+                  label={tc("description")}
                   id="edit-description"
                   name="description"
                   rows={3}

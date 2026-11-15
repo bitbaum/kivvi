@@ -221,14 +221,14 @@ export function OrganizationProfileSection({
               {t("website")}
               <FormInput name="website" type="url" defaultValue={initialProfile?.website ?? ""} />
             </label>
-            <label className="space-y-1.5 text-sm font-medium sm:col-span-2">
-              {t("shortDescription")}
+            <div className="sm:col-span-2">
               <FormTextarea
+                label={t("shortDescription")}
                 name="shortDescription"
                 defaultValue={initialProfile?.shortDescription ?? ""}
                 maxLength={500}
               />
-            </label>
+            </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">

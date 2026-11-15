@@ -126,10 +126,8 @@ export function ContactFormAdvancedSections({
                 </FormSelect>
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="notes" className="mb-1.5 block text-sm font-medium">
-                  {tc("notes")}
-                </label>
                 <FormTextarea
+                  label={tc("notes")}
                   id="notes"
                   name="notes"
                   rows={4}

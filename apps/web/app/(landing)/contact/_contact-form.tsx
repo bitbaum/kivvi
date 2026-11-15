@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { FormTextarea } from "@/components/ui/form-field";
 import { submitContactFormAction } from "@/app/actions/contact";
 
 const BETRIEBSTYP_VALUES = [
@@ -136,17 +137,20 @@ export function ContactForm() {
 
       {/* Nachricht */}
       <div>
-        <label htmlFor="message" className={labelClass}>
-          {t("messageLabel")}{" "}
-          <span className="text-muted-foreground text-xs font-normal">{t("optionalSuffix")}</span>
-        </label>
-        <textarea
+        <FormTextarea
+          label={
+            <>
+              {t("messageLabel")}{" "}
+              <span className="text-muted-foreground text-xs font-normal">
+                {t("optionalSuffix")}
+              </span>
+            </>
+          }
           id="message"
           name="message"
           rows={4}
           placeholder={t("messagePlaceholder")}
           disabled={isPending}
-          className={inputClass}
         />
       </div>
 

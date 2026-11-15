@@ -254,7 +254,12 @@ export function ItemEditForm({
         </CardSection>
 
         <CardSection title={tc("notes")}>
-          <FormTextarea name="notes" defaultValue={item.notes || ""} rows={4} />
+          <FormTextarea
+            ariaLabel={tc("notes")}
+            name="notes"
+            defaultValue={item.notes || ""}
+            rows={4}
+          />
         </CardSection>
 
         <div className="flex justify-end gap-3">

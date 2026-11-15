@@ -230,10 +230,10 @@ export function DocumentForm({ type }: DocumentFormProps) {
           {/* Notes */}
           <div className="rounded-xl border bg-card p-6 space-y-4">
             <div>
-              <label className="block text-sm font-medium">{tc("notes")}</label>
               <CharCountTextarea
+                label={tc("notes")}
                 value={form.notes}
-                onChange={(e) => form.setNotes(e.target.value)}
+                onValueChange={form.setNotes}
                 placeholder={t("notesOnDocument", { type: t(config.label) })}
                 rows={3}
                 maxLength={1000}
@@ -241,10 +241,10 @@ export function DocumentForm({ type }: DocumentFormProps) {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium">{t("internalNotes")}</label>
               <CharCountTextarea
+                label={t("internalNotes")}
                 value={form.internalNotes}
-                onChange={(e) => form.setInternalNotes(e.target.value)}
+                onValueChange={form.setInternalNotes}
                 placeholder={t("internalNotesHint", { type: t(config.label) })}
                 rows={2}
                 maxLength={1000}

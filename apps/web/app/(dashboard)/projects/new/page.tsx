@@ -102,10 +102,8 @@ export default function NewProjectPage() {
 
             {/* Description */}
             <div className="sm:col-span-2">
-              <label htmlFor="description" className="mb-1.5 block text-sm font-medium">
-                {tc("description")}
-              </label>
               <FormTextarea
+                label={tc("description")}
                 id="description"
                 name="description"
                 rows={3}

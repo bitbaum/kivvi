@@ -4,7 +4,7 @@ import Decimal from "decimal.js";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FormInput } from "@/components/ui/form-field";
+import { FormInput, FormTextarea } from "@/components/ui/form-field";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { recordRepairAction } from "@/app/actions/inventory-items";
@@ -130,18 +130,12 @@ export function RepairSection({
               />
             </div>
             <div>
-              <label
-                htmlFor="repair-note"
-                className="mb-1 block text-sm font-medium text-muted-foreground"
-              >
-                {ti("note")}
-              </label>
-              <FormInput
+              <FormTextarea
+                label={ti("note")}
                 id="repair-note"
-                type="text"
+                multiline={false}
                 value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder=""
+                onValueChange={setNote}
               />
             </div>
           </div>

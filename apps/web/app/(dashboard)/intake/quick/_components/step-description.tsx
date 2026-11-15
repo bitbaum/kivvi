@@ -2,6 +2,7 @@
 
 import { ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { FormTextarea } from "@/components/ui/form-field";
 import { getChecklistTemplate } from "@kivvi/core/src/config/checklist-templates";
 
 // Curated subset of categories shown in quick intake (ordered by frequency at revamp-it)
@@ -59,13 +60,12 @@ export function StepDescription({
 
       <div className="space-y-4">
         <div>
-          <label className="mb-1.5 block text-sm font-medium">{ti("description")}</label>
-          <textarea
+          <FormTextarea
+            label={ti("description")}
             value={description}
-            onChange={(e) => setDescription(e.target.value)}
+            onValueChange={setDescription}
             placeholder={ti("quickDescriptionPlaceholder")}
             rows={3}
-            className="w-full rounded-xl border bg-background px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-ring"
             autoFocus
           />
         </div>

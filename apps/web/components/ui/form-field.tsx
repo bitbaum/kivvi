@@ -1,4 +1,7 @@
-import React, { Children, cloneElement, isValidElement } from "react";
+"use client";
+
+import React, { Children, cloneElement, isValidElement, type ComponentProps } from "react";
+import { DictationField } from "@bitbaum/chatkit/react";
 import { cn } from "@/lib/utils";
 
 interface FormFieldProps {
@@ -95,24 +98,25 @@ export const FormInput = React.forwardRef<HTMLInputElement, FormFieldInputProps>
   );
 });
 
-interface FormFieldTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  error?: boolean;
-}
+type FormTextareaProps = Omit<
+  ComponentProps<typeof DictationField>,
+  "invalid" | "error" | "voice"
+> & {
+  /** `true` frames the field as invalid; a message is shown under it in words. */
+  error?: boolean | React.ReactNode;
+};
 
 /**
- * Textarea component with error styling.
+ * Every multi-line prose field in Kivvi: chatkit's `DictationField`, so a
+ * person can speak instead of type. Controlled (`value` + `onValueChange` /
+ * `onChange`) or uncontrolled (`name` + `defaultValue`, posts with the form).
+ * Pass `label` / `hint` here rather than wrapping it in a `<label>`: its voice
+ * bar has buttons. Kivvi has no transcription route yet, so the microphone
+ * uses chatkit's default (the browser's recogniser).
  */
-export function FormTextarea({ error, className, ...props }: FormFieldTextareaProps) {
-  return (
-    <textarea
-      className={cn(
-        "w-full min-h-[80px] rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring disabled:opacity-50",
-        error && "border-destructive focus:ring-destructive",
-        className,
-      )}
-      {...props}
-    />
-  );
+export function FormTextarea({ error, rows = 3, ...props }: FormTextareaProps) {
+  const message = typeof error === "boolean" ? undefined : error;
+  return <DictationField rows={rows} invalid={Boolean(error)} error={message} {...props} />;
 }
 
 interface FormFieldSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
