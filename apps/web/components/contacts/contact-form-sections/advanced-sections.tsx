@@ -132,7 +132,8 @@ export function ContactFormAdvancedSections({
                   name="notes"
                   rows={4}
                   maxLength={5000}
-                  {...bindField(assist, "notes")}
+                  value={assist.text("notes")}
+                  onValueChange={(v) => assist.setValue("notes", v)}
                   placeholder={!isEdit ? t("internalNotes") : undefined}
                   className="resize-y"
                 />
