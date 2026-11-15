@@ -243,10 +243,10 @@ export function EditDocumentForm({
           {/* Notes */}
           <div className="space-y-4 rounded-xl border bg-card p-6">
             <div>
-              <label className="block text-sm font-medium">{tc("notes")}</label>
               <CharCountTextarea
+                label={tc("notes")}
                 value={notes}
-                onChange={(e) => setNotes(e.target.value)}
+                onValueChange={setNotes}
                 placeholder={t("notesOnDocument", { type: t(config.label) })}
                 rows={3}
                 maxLength={1000}
@@ -254,10 +254,10 @@ export function EditDocumentForm({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium">{t("internalNotes")}</label>
               <CharCountTextarea
+                label={t("internalNotes")}
                 value={internalNotes}
-                onChange={(e) => setInternalNotes(e.target.value)}
+                onValueChange={setInternalNotes}
                 placeholder={t("internalNotesHint", { type: t(config.label) })}
                 rows={2}
                 maxLength={1000}

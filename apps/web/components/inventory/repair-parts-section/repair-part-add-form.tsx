@@ -1,5 +1,6 @@
 "use client";
 
+import { FormTextarea } from "@/components/ui/form-field";
 import Decimal from "decimal.js";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
@@ -120,16 +121,13 @@ export function RepairPartAddForm({ itemId, onAdded, onClose }: Props) {
           />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="repair-part-notes" className="mb-1 block text-sm font-medium">
-            {t("repairPartNotes")}
-          </label>
-          <input
+          <FormTextarea
+            label={t("repairPartNotes")}
             id="repair-part-notes"
-            type="text"
+            multiline={false}
             value={notes}
-            onChange={(e) => setNotes(e.target.value)}
+            onValueChange={setNotes}
             maxLength={500}
-            className="w-full rounded-md border bg-background px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
       </div>

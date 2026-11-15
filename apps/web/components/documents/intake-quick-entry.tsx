@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import { Sparkles, Loader2, AlertCircle, ChevronDown, ChevronUp, CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { FormTextarea } from "@/components/ui/form-field";
 import { extractItemsFromTextAction, type ExtractedItem } from "@/app/actions/ai-extract";
 import { IntakeBulkReview } from "./intake-bulk-review";
 
@@ -112,19 +113,16 @@ export function IntakeQuickEntry({ onItemsExtracted }: IntakeQuickEntryProps) {
             <>
               <p className="text-xs text-muted-foreground">{t("aiQuickEntryHint")}</p>
 
-              <textarea
+              <FormTextarea
+                ariaLabel={t("aiQuickEntryPlaceholder")}
                 value={text}
-                onChange={(e) => setText(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey && text.trim()) {
-                    e.preventDefault();
-                    handleExtract();
-                  }
+                onValueChange={setText}
+                onSubmit={() => {
+                  if (text.trim()) handleExtract();
                 }}
                 placeholder={t("aiQuickEntryPlaceholder")}
                 disabled={state === "loading"}
                 rows={3}
-                className="w-full rounded-lg border bg-card px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 resize-none"
               />
 
               <div className="flex items-center gap-3">

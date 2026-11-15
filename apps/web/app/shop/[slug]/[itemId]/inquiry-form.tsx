@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { FormTextarea } from "@/components/ui/form-field";
 import { sendShopInquiryAction } from "@/app/actions/shop";
 import { Check, Send } from "lucide-react";
 
@@ -92,15 +93,12 @@ export function ShopInquiryForm({ companyId, companyName, itemId, itemDescriptio
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-muted-foreground">
-          {t("messageLabel")}
-        </label>
-        <textarea
+        <FormTextarea
+          label={t("messageLabel")}
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onValueChange={setMessage}
           placeholder={t("messagePlaceholder")}
           rows={3}
-          className="w-full rounded-lg border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
         />
       </div>
 

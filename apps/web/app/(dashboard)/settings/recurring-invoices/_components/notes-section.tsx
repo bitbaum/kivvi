@@ -17,6 +17,7 @@ export function NotesSection({ defaultNotes }: Props) {
       </div>
       <div className="p-6">
         <FormTextarea
+          ariaLabel={t("recurring.notesSection")}
           name="notes"
           rows={4}
           defaultValue={defaultNotes || ""}

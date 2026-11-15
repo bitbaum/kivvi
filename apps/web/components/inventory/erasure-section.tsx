@@ -1,5 +1,6 @@
 "use client";
 
+import { FormTextarea } from "@/components/ui/form-field";
 import { useState } from "react";
 import { ShieldCheck, Loader2, FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -112,19 +113,13 @@ export function ErasureSection({
                 </select>
               </div>
               <div>
-                <label
-                  htmlFor="erasure-notes"
-                  className="mb-1 block text-sm font-medium text-muted-foreground"
-                >
-                  {tc("notes")}
-                </label>
-                <input
+                <FormTextarea
+                  label={tc("notes")}
                   id="erasure-notes"
-                  type="text"
+                  multiline={false}
                   value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
+                  onValueChange={setNotes}
                   placeholder={ti("erasureNotesPlaceholder")}
-                  className="w-full rounded-lg border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
             </div>

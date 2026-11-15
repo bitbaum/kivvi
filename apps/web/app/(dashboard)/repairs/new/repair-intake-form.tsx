@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { FormTextarea } from "@/components/ui/form-field";
 import { ContactPicker } from "@/components/contacts/contact-picker";
 import { createRepairIntakeAction } from "@/app/actions/repairs";
 import { SUBSIDY_PROGRAMS } from "@kivvi/core/src/config/subsidy-programs";
@@ -112,12 +113,11 @@ export function RepairIntakeForm() {
         </div>
 
         <div>
-          <label className={labelCls}>{t("fault")}</label>
-          <textarea
+          <FormTextarea
+            label={t("fault")}
             rows={3}
-            className={inputCls}
             value={fault}
-            onChange={(e) => setFault(e.target.value)}
+            onValueChange={setFault}
             placeholder={t("faultPlaceholder")}
           />
         </div>

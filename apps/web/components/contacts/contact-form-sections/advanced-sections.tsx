@@ -126,15 +126,14 @@ export function ContactFormAdvancedSections({
                 </FormSelect>
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="notes" className="mb-1.5 block text-sm font-medium">
-                  {tc("notes")}
-                </label>
                 <FormTextarea
+                  label={tc("notes")}
                   id="notes"
                   name="notes"
                   rows={4}
                   maxLength={5000}
-                  {...bindField(assist, "notes")}
+                  value={assist.text("notes")}
+                  onValueChange={(v) => assist.setValue("notes", v)}
                   placeholder={!isEdit ? t("internalNotes") : undefined}
                   className="resize-y"
                 />

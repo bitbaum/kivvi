@@ -61,8 +61,9 @@ export function ApplyForm({ companyId, vacancyId = null, isAuthenticated }: Appl
         <div className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{error}</div>
       )}
       <FormTextarea
+        ariaLabel={t("messagePlaceholder")}
         value={message}
-        onChange={(e) => setMessage(e.target.value)}
+        onValueChange={setMessage}
         placeholder={t("messagePlaceholder")}
         maxLength={2000}
       />
