@@ -2,13 +2,6 @@ name: CI
 
 on:
   workflow_dispatch: {}
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - "LICENSE"
-      - ".vscode/**"
   pull_request:
     branches: [main]
 
