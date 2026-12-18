@@ -11,6 +11,7 @@
  * the second to the first lets an outage make the decision.
  */
 import { describe, it, expect } from "vitest";
+import { freeChain, providerModels } from "@bitbaum/ai-kit";
 
 import {
   createProviderWithFallback,
@@ -116,6 +117,29 @@ describe("the model registry is the only source of ids", () => {
     ];
     const retired = ids.filter((id) => /llama-3\.\d/i.test(id));
     expect(retired).toEqual([]);
+  });
+
+  it("lists no free id that ai-kit's free chain has dropped", () => {
+    // ai-kit's free chain is re-probed against the vendors and updated for the
+    // whole fleet; this list is typed once. When ai-kit drops an id (a vendor
+    // retired it), this repo's copy must drop it too, or the fallback lands on
+    // a 404 — which is what happened with nemotron-3-super-120b-a12b:free,
+    // dropped from ai-kit on 2026-12-08 and still first here until 2026-12-18.
+    // The internal-currency bot bumps ai-kit; this test makes the bump say so.
+    const chain = freeChain("KIVVI");
+    const vendors = [
+      ["groq", new GroqProvider("")],
+      ["openrouter", new OpenRouterProvider("")],
+    ] as const;
+    for (const [id, provider] of vendors) {
+      const shared = chain.find((p) => p.id === id);
+      expect(shared, `ai-kit has no ${id} link`).toBeDefined();
+      const live = providerModels(shared!, {});
+      const free = provider.models
+        .filter((m) => m.costPer1kInput === 0 && m.costPer1kOutput === 0)
+        .map((m) => m.id);
+      expect(free.filter((m) => !live.includes(m))).toEqual([]);
+    }
   });
 
   it("offers at least one free model per free-tier vendor", () => {
