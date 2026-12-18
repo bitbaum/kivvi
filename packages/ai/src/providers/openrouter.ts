@@ -11,18 +11,10 @@ export class OpenRouterProvider extends OpenAICompatibleProvider {
     // Free models. Both ids and both context windows come from OpenRouter's
     // live catalogue on 2026-08-27; pricing.prompt reads 0 for each, which is
     // what makes the `:free` suffix true rather than merely present.
-    {
-      id: "nvidia/nemotron-3-super-120b-a12b:free",
-      name: "Nemotron 3 Super 120B (Free)",
-      contextWindow: 262144,
-      // The id it replaces, `meta-llama/llama-3.2-3b-instruct:free`, was
-      // retired AND could not call tools. Kivvi's assistant is a tool loop, so
-      // the free tier was doubly unusable: gone, and useless if it came back.
-      supportsTools: true,
-      supportsVision: false,
-      costPer1kInput: 0,
-      costPer1kOutput: 0,
-    },
+    // `nvidia/nemotron-3-super-120b-a12b:free` led this list until OpenRouter
+    // retired its free tier on 2026-12-08: OPENROUTER_FALLBACK_MODEL is the
+    // first free entry, so every Groq failure fell back onto a 404. The test
+    // "every free id is in ai-kit's free chain" now catches the next one.
     {
       id: "nvidia/nemotron-3.5-lightning:free",
       name: "Nemotron 3.5 Lightning (Free)",
