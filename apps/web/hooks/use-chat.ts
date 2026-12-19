@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
+import { readEventStream } from "@bitbaum/ai-kit/sse";
 import { useLocale, useTranslations } from "next-intl";
 import { logger } from "@/lib/logger";
 import {
@@ -125,87 +126,68 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
           throw new Error(errorData.error || "Failed to send message");
         }
 
-        const reader = response.body?.getReader();
-        if (!reader) {
+        if (!response.body) {
           throw new Error("No response body");
         }
 
-        const decoder = new TextDecoder();
         let accumulatedContent = "";
 
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          const chunk = decoder.decode(value, { stream: true });
+        // ai-kit's reader keeps the half-frame a network chunk ends on. The
+        // loop it replaced split each chunk on "\n" with no remainder, so a
+        // frame straddling two chunks was dropped: a missing word in a long
+        // answer, under load.
+        await readEventStream<{
+          type?: string;
+          content?: string;
+          conversationId?: string;
+          tool?: string;
+          result?: unknown;
+          error?: string;
+        }>(response.body, (data) => {
+          // The server sends only data events (no comment keepalives), so an
+          // event is as good a sign of life as a raw chunk was.
           resetTimeout();
-          const lines = chunk.split("\n");
-
-          for (const line of lines) {
-            if (line.startsWith("data: ")) {
-              let data: {
-                type?: string;
-                content?: string;
-                conversationId?: string;
-                tool?: string;
-                result?: unknown;
-                error?: string;
-              };
-              try {
-                data = JSON.parse(line.slice(6));
-              } catch (parseError) {
-                // Ignore parse errors for incomplete JSON
-                if (line.length > 6) {
-                  logger.warn("Failed to parse SSE data", line);
-                }
-                continue;
-              }
-
-              if (data.type === "text" && data.content) {
-                accumulatedContent += data.content;
-                setMessages((prev) =>
-                  prev.map((m) =>
-                    m.id === assistantId ? { ...m, content: accumulatedContent } : m,
-                  ),
-                );
-              } else if (data.type === "tool_result") {
-                setMessages((prev) =>
-                  prev.map((m) =>
-                    m.id === assistantId
-                      ? {
-                          ...m,
-                          toolResults: [
-                            ...(m.toolResults || []),
-                            { tool: data.tool || "", result: data.result },
-                          ],
-                        }
-                      : m,
-                  ),
-                );
-              } else if (data.type === "done") {
-                if (data.conversationId) {
-                  setConversationId(data.conversationId);
-                }
-                // Mark message as done streaming
-                setMessages((prev) =>
-                  prev.map((m) => (m.id === assistantId ? { ...m, isStreaming: false } : m)),
-                );
-                // Call onFinish callback
-                const finalMessage = {
-                  id: assistantId,
-                  role: "assistant" as const,
-                  content: accumulatedContent,
-                  timestamp: new Date(),
-                  isStreaming: false,
-                };
-                options.onFinish?.(finalMessage);
-              } else if (data.type === "error") {
-                if (isCompanyAiKeyRefusal(data)) throw new CompanyAiKeyRefusedError(data);
-                throw new Error(data.error || "Failed to send message");
-              }
+          if (data.type === "text" && data.content) {
+            accumulatedContent += data.content;
+            setMessages((prev) =>
+              prev.map((m) => (m.id === assistantId ? { ...m, content: accumulatedContent } : m)),
+            );
+          } else if (data.type === "tool_result") {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantId
+                  ? {
+                      ...m,
+                      toolResults: [
+                        ...(m.toolResults || []),
+                        { tool: data.tool || "", result: data.result },
+                      ],
+                    }
+                  : m,
+              ),
+            );
+          } else if (data.type === "done") {
+            if (data.conversationId) {
+              setConversationId(data.conversationId);
             }
+            // Mark message as done streaming
+            setMessages((prev) =>
+              prev.map((m) => (m.id === assistantId ? { ...m, isStreaming: false } : m)),
+            );
+            // Call onFinish callback
+            const finalMessage = {
+              id: assistantId,
+              role: "assistant" as const,
+              content: accumulatedContent,
+              timestamp: new Date(),
+              isStreaming: false,
+            };
+            options.onFinish?.(finalMessage);
+          } else if (data.type === "error") {
+            if (isCompanyAiKeyRefusal(data)) throw new CompanyAiKeyRefusedError(data);
+            throw new Error(data.error || "Failed to send message");
           }
-        }
+        });
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") {
           if (timedOut) {

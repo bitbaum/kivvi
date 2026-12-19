@@ -99,13 +99,17 @@ export class OllamaProvider implements AIProvider {
     if (!reader) throw new Error("No response body");
 
     const decoder = new TextDecoder();
+    // Ollama streams one JSON object per line, and a network chunk can end
+    // mid-line: hold the tail back until its newline arrives, or the split
+    // object is dropped (and with it a piece of the answer, or the done).
+    let pending = "";
 
     while (true) {
       const { done, value } = await reader.read();
-      if (done) break;
-
-      const lines = decoder.decode(value).split("\n").filter(Boolean);
-      for (const line of lines) {
+      pending += decoder.decode(value, { stream: !done });
+      const lines = pending.split("\n");
+      pending = done ? "" : (lines.pop() ?? "");
+      for (const line of lines.filter(Boolean)) {
         try {
           const data = JSON.parse(line);
           if (data.message?.content) {
@@ -118,6 +122,7 @@ export class OllamaProvider implements AIProvider {
           // Skip invalid JSON
         }
       }
+      if (done) break;
     }
   }
 

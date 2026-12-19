@@ -1,5 +1,6 @@
 "use client";
 
+import { readEventStream } from "@bitbaum/ai-kit/sse";
 import { useState, useCallback, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -124,51 +125,45 @@ export function useCommandBarAI(): UseCommandBarAIReturn {
             throw new Error(data.error || "Request failed");
           }
 
-          const reader = response.body?.getReader();
-          if (!reader) throw new Error("No response body");
+          if (!response.body) throw new Error("No response body");
 
-          const decoder = new TextDecoder();
           let accumulatedContent = "";
 
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-
-            const chunk = decoder.decode(value, { stream: true });
-            const lines = chunk.split("\n");
-
-            for (const line of lines) {
-              if (!line.startsWith("data: ")) continue;
-              try {
-                const data = JSON.parse(line.slice(6));
-
-                if (data.type === "text" && data.content) {
-                  accumulatedContent += data.content;
-                  setMessage(accumulatedContent);
-                } else if (data.type === "tool_start") {
-                  setToolProgress(data.tool || "processing");
-                } else if (data.type === "tool_result") {
-                  setToolProgress(null);
-                  const result = data.result as CommandBarToolResult["result"];
-                  setToolResults((prev) => [...prev, { tool: data.tool, result }]);
-                  // Collect actions from tool results
-                  if (result?.actions) {
-                    setActions((prev) => [...prev, ...(result.actions as CommandBarAction[])]);
-                  }
-                } else if (data.type === "done") {
-                  setIsProcessing(false);
-                } else if (data.type === "error") {
-                  if (isCompanyAiKeyRefusal(data)) {
-                    showRefusal(data);
-                    continue;
-                  }
-                  throw new Error(data.error);
-                }
-              } catch {
-                // Ignore incomplete JSON
+          // ai-kit's reader keeps a frame split across network chunks; the loop
+          // it replaced split each chunk on "\n" and dropped both halves. It
+          // also lets a throw from here escape: the old try/catch around each
+          // frame swallowed the server's error event, so a failed answer
+          // stopped with no message.
+          await readEventStream<{
+            type?: string;
+            content?: string;
+            tool?: string;
+            result?: unknown;
+            error?: string;
+          }>(response.body, (data) => {
+            if (data.type === "text" && data.content) {
+              accumulatedContent += data.content;
+              setMessage(accumulatedContent);
+            } else if (data.type === "tool_start") {
+              setToolProgress(data.tool || "processing");
+            } else if (data.type === "tool_result") {
+              setToolProgress(null);
+              const result = data.result as CommandBarToolResult["result"];
+              setToolResults((prev) => [...prev, { tool: data.tool ?? "", result }]);
+              // Collect actions from tool results
+              if (result?.actions) {
+                setActions((prev) => [...prev, ...(result.actions as CommandBarAction[])]);
               }
+            } else if (data.type === "done") {
+              setIsProcessing(false);
+            } else if (data.type === "error") {
+              if (isCompanyAiKeyRefusal(data)) {
+                showRefusal(data);
+                return;
+              }
+              throw new Error(data.error || "Request failed");
             }
-          }
+          });
         } catch (err) {
           if (err instanceof Error && err.name === "AbortError") return;
           setError(err instanceof Error ? err.message : "Unknown error");
