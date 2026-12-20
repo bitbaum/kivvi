@@ -2586,7 +2586,7 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "heroSubtitle": "For thrift stores, IT refurbishers, repair cafés and vintage shops. Individual item tracking, condition grading, QR invoices — all in one.",
-    "securityNote": "Your data is encrypted and stays in Switzerland. Self-host for complete control.",
+    "securityNote": "Your data travels encrypted and is hosted in the EU. Self-host for complete control.",
     "placeholders": {
       "fullName": "Max Muster",
       "companyName": "e.g. «Repair Café Bern», «revamp-it» or «Max Muster»"
@@ -2796,8 +2796,8 @@
     "originStory": "Kivvi is an open-source ERP for circular-economy businesses: intake without a purchase price, condition grading, repair queues and resale. It has two customers today: revamp-it, one of Switzerland's largest IT refurbishers (taking in, testing, repairing and reselling electronics since 2003), and evig.",
     "originStat1": "Since 2003",
     "originStat1Label": "Hands-on experience",
-    "originStat2": "5,000+",
-    "originStat2Label": "Items managed",
+    "originStat2": "2",
+    "originStat2Label": "Businesses running it",
     "originStat3": "Open Source",
     "originStat3Label": "MIT License",
     "originStat4": "CHF 0",
@@ -2883,12 +2883,12 @@
           "badge": "Recommended",
           "tagline": "Ideal for businesses without their own IT infrastructure",
           "bullets": [
-            "Hosted in Switzerland",
+            "Hosted in the EU (Hetzner)",
             "Automatic updates, backups and monitoring",
             "Email support within 48 hours",
-            "30-day free trial, no credit card required"
+            "Opening from a waiting list"
           ],
-          "ctaLabel": "Try free"
+          "ctaLabel": "Join the waiting list"
         },
         "enterprise": {
           "name": "Enterprise / On-Premise",
@@ -2898,7 +2898,7 @@
             "Deployment in your own data centre or private cloud",
             "Custom integrations and tailored SLA",
             "Priority support",
-            "GDPR and Swiss FADP compliance documentation"
+            "A data processing agreement on request"
           ],
           "ctaLabel": "Get in touch"
         }
@@ -2943,7 +2943,7 @@
           },
           {
             "question": "Is there a free trial of the cloud version?",
-            "answer": "Yes, the cloud version can be tried free for 30 days. No credit card required, no automatic subscription."
+            "answer": "Not yet. The cloud version opens from a waiting list; join it and we will tell you when it starts. Self-hosting is free today."
           },
           {
             "question": "What payment methods do you accept?",
@@ -2955,7 +2955,7 @@
       "ctaDescription": "Reach out — we'll help you find the right option for your business.",
       "metadata": {
         "title": "Pricing — Kivvi ERP",
-        "description": "Kivvi is fully open source and free to self-host. Or use our managed cloud for CHF 49/month — hosted in Switzerland."
+        "description": "Kivvi is fully open source and free to self-host. A managed cloud for CHF 49/month, hosted in the EU, is opening from a waiting list."
       }
     },
     "faq": {
@@ -3072,7 +3072,7 @@
             },
             {
               "q": "Does Kivvi work with volunteer teams?",
-              "a": "Yes. Kivvi is designed so that new staff and volunteers can be onboarded in 5 minutes. The most common actions (intake via AI quick entry, scanning QRs, grading condition, selling items) are reduced to a few clicks. More complex features (accounting, reports) are intended for experienced users."
+              "a": "Yes. The most common actions (intake via AI quick entry, scanning QRs, grading condition, selling items) are reduced to a few clicks, so new staff and volunteers can start on them quickly. More complex features (accounting, reports) are intended for experienced users."
             },
             {
               "q": "Is there support?",
@@ -3098,11 +3098,11 @@
             },
             {
               "q": "Is my data safe?",
-              "a": "Kivvi stores data in a PostgreSQL database. With self-hosting, responsibility for backup, encryption, and access control lies with you. For hosted instances: data is stored in Switzerland, transmission is TLS-encrypted, passwords are hashed (never stored in clear text), each company only sees its own data (multi-tenant isolation at the database level)."
+              "a": "Kivvi stores data in a PostgreSQL database. With self-hosting, responsibility for backup, encryption, and access control lies with you. For hosted instances: data is stored in the EU (Hetzner), transmission is TLS-encrypted, passwords are hashed (never stored in clear text), each company only sees its own data (every query is scoped to the company in the application)."
             },
             {
               "q": "Where is my data stored?",
-              "a": "With self-hosting: on your own server — you have full control. For hosted instances: in Switzerland, in Swiss data centres. There is no data sale, no analytics passed to third parties."
+              "a": "With self-hosting: on your own server — you have full control. For hosted instances: in the EU, in Hetzner data centres. There is no data sale, no analytics passed to third parties."
             },
             {
               "q": "Is there a mobile app?",
@@ -3145,8 +3145,8 @@
       ],
       "ctaCloud": {
         "title": "Get started right away",
-        "description": "The cloud version is available — hosted in Switzerland. Or self-host with full data control.",
-        "tryFree": "Try free",
+        "description": "The cloud version is opening from a waiting list, hosted in the EU. Or self-host today with full data control.",
+        "tryFree": "Join the waiting list",
         "viewPricing": "See pricing"
       },
       "form": {
@@ -3299,8 +3299,8 @@
         "description": "Thrift stores often work with volunteers, have tight IT budgets, and must show transparency to funders. Kivvi is designed for that:",
         "stat1Value": "CHF 0",
         "stat1Label": "License cost (open source)",
-        "stat2Value": "5 min",
-        "stat2Label": "Onboarding for volunteers",
+        "stat2Value": "A few clicks",
+        "stat2Label": "For the everyday tasks",
         "stat3Value": "100%",
         "stat3Label": "Data in your hands"
       },
@@ -3399,9 +3399,9 @@
         "title": "Used by revamp-it — one of Switzerland's largest IT refurbishers",
         "description": "Since 2003 revamp-it has accepted, tested, repaired, and resold electronics. It is one of Kivvi's two customers, with evig; Kivvi's intake, triage and resale workflows follow that kind of operation.",
         "stat1Value": "23+",
-        "stat1Label": "Years of experience",
-        "stat2Value": "5'000+",
-        "stat2Label": "Devices managed",
+        "stat1Label": "Years of revamp-it's experience",
+        "stat2Value": "2",
+        "stat2Label": "Businesses running Kivvi",
         "stat3Value": "MIT",
         "stat3Label": "Open source"
       },

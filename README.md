@@ -12,7 +12,7 @@ The operating system for the circular economy. Built for businesses that sell us
 [![Next.js](https://img.shields.io/badge/Next.js-14-black.svg)](https://nextjs.org/)
 [![Made in Switzerland](https://img.shields.io/badge/Made%20in-Switzerland-D52B1E.svg)](https://kivvi.ch)
 
-[**Live demo**](https://kivvi.ch) · [**Product brief**](PRODUCT.md) · [**Docs**](docs/) · [**Architecture**](#architecture)
+[**Live demo**](https://kivvi.orangecat.ch) · [**Product brief**](PRODUCT.md) · [**Docs**](docs/) · [**Architecture**](#architecture)
 
 ![Kivvi landing](docs/screenshots/landing-desktop.png)
 
