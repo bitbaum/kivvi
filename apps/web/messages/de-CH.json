@@ -2586,7 +2586,7 @@
     "showPassword": "Passwort anzeigen",
     "hidePassword": "Passwort verbergen",
     "heroSubtitle": "Für Brockenhäuser, IT-Refurbisher, Repair Cafés und Vintage-Shops. Einzelartikel-Tracking, Zustandsbewertung, QR-Rechnungen — alles in einem.",
-    "securityNote": "Ihre Daten sind verschlüsselt und bleiben in der Schweiz. Self-Hosting für volle Kontrolle.",
+    "securityNote": "Ihre Daten werden verschlüsselt übertragen und in der EU gehostet. Self-Hosting für volle Kontrolle.",
     "placeholders": {
       "fullName": "Max Muster",
       "companyName": "z.B. «Repair Café Bern», «revamp-it» oder «Max Muster»"
@@ -2796,8 +2796,8 @@
     "originStory": "Kivvi ist ein Open-Source-ERP für Betriebe der Kreislaufwirtschaft: Annahme ohne Einkaufspreis, Zustandsbewertung, Reparaturqueue und Wiederverkauf. Heute hat Kivvi zwei Kunden: revamp-it, einen der grössten IT-Refurbisher der Schweiz (seit 2003 nehmen sie Elektronik an, testen, reparieren und verkaufen sie weiter), und evig.",
     "originStat1": "Seit 2003",
     "originStat1Label": "Praxiserfahrung",
-    "originStat2": "5'000+",
-    "originStat2Label": "Artikel verwaltet",
+    "originStat2": "2",
+    "originStat2Label": "Betriebe im Einsatz",
     "originStat3": "Open Source",
     "originStat3Label": "MIT-Lizenz",
     "originStat4": "CHF 0",
@@ -2883,12 +2883,12 @@
           "badge": "Empfohlen",
           "tagline": "Ideal für Betriebe ohne eigene IT-Infrastruktur",
           "bullets": [
-            "Gehostet in der Schweiz",
+            "Gehostet in der EU (Hetzner)",
             "Automatische Updates, Backups und Monitoring",
             "E-Mail-Support innerhalb von 48 Stunden",
-            "30 Tage kostenlos testen, keine Kreditkarte nötig"
+            "Start über eine Warteliste"
           ],
-          "ctaLabel": "Kostenlos testen"
+          "ctaLabel": "Auf die Warteliste"
         },
         "enterprise": {
           "name": "Enterprise / On-Premise",
@@ -2898,7 +2898,7 @@
             "Deployment in Ihrem eigenen Rechenzentrum oder Private Cloud",
             "Individuelle Integrationen und massgeschneiderter SLA",
             "Prioritätssupport",
-            "DSGVO- und nDSG-Konformitätsdokumentation"
+            "Auftragsverarbeitungsvertrag auf Anfrage"
           ],
           "ctaLabel": "Kontakt aufnehmen"
         }
@@ -2943,7 +2943,7 @@
           },
           {
             "question": "Gibt es einen kostenlosen Test der Cloud-Version?",
-            "answer": "Ja, die Cloud-Version kann 30 Tage lang kostenlos getestet werden. Keine Kreditkarte erforderlich, kein automatisches Abo."
+            "answer": "Noch nicht. Die Cloud-Version startet über eine Warteliste; tragen Sie sich ein, und wir melden uns, sobald es losgeht. Self-Hosting ist heute schon kostenlos."
           },
           {
             "question": "Welche Zahlungsmethoden akzeptiert ihr?",
@@ -2955,7 +2955,7 @@
       "ctaDescription": "Schreiben Sie uns — wir helfen Ihnen, die richtige Option für Ihren Betrieb zu finden.",
       "metadata": {
         "title": "Preise — Kivvi ERP",
-        "description": "Kivvi ist vollständig Open Source und kostenlos selbst hostbar. Oder nutzen Sie unsere Managed Cloud für CHF 49/Monat — gehostet in der Schweiz."
+        "description": "Kivvi ist vollständig Open Source und kostenlos selbst hostbar. Eine Managed Cloud für CHF 49/Monat, gehostet in der EU, startet über eine Warteliste."
       }
     },
     "faq": {
@@ -3072,7 +3072,7 @@
             },
             {
               "q": "Funktioniert Kivvi mit Freiwilligen-Teams?",
-              "a": "Ja. Kivvi ist so gestaltet, dass neue Mitarbeitende und Freiwillige in 5 Minuten eingearbeitet werden können. Die häufigsten Aktionen (Wareneingang per KI-Schnelleingabe, QR scannen, Zustand bewerten, Artikel verkaufen) sind auf wenige Klicks reduziert. Komplexere Funktionen (Buchhaltung, Berichte) sind für erfahrene Nutzer vorgesehen."
+              "a": "Ja. Die häufigsten Aktionen sind auf wenige Klicks reduziert, damit neue Mitarbeitende und Freiwillige schnell damit beginnen können. Die häufigsten Aktionen (Wareneingang per KI-Schnelleingabe, QR scannen, Zustand bewerten, Artikel verkaufen) sind auf wenige Klicks reduziert. Komplexere Funktionen (Buchhaltung, Berichte) sind für erfahrene Nutzer vorgesehen."
             },
             {
               "q": "Gibt es Support?",
@@ -3098,11 +3098,11 @@
             },
             {
               "q": "Sind meine Daten sicher?",
-              "a": "Kivvi speichert Daten in einer PostgreSQL-Datenbank. Beim Self-Hosting liegt die Verantwortung für Backup, Verschlüsselung und Zugriffsschutz bei Ihnen. Für gehostete Instanzen: Daten werden in der Schweiz gespeichert, Übertragung ist TLS-verschlüsselt, Passwörter werden gehasht (nie im Klartext gespeichert), jede Firma sieht nur ihre eigenen Daten (Multi-Tenant-Isolation auf Datenbankebene)."
+              "a": "Kivvi speichert Daten in einer PostgreSQL-Datenbank. Beim Self-Hosting liegt die Verantwortung für Backup, Verschlüsselung und Zugriffsschutz bei Ihnen. Für gehostete Instanzen: Daten werden in der EU (Hetzner) gespeichert, Übertragung ist TLS-verschlüsselt, Passwörter werden gehasht (nie im Klartext gespeichert), jede Firma sieht nur ihre eigenen Daten (jede Abfrage ist in der Anwendung auf die Firma eingeschränkt)."
             },
             {
               "q": "Wo werden meine Daten gespeichert?",
-              "a": "Beim Self-Hosting: auf Ihrem eigenen Server — Sie haben vollständige Kontrolle. Für gehostete Instanzen: in der Schweiz, bei Schweizer Rechenzentren. Es gibt keinen Datenverkauf, keine Analytics-Weitergabe an Dritte."
+              "a": "Beim Self-Hosting: auf Ihrem eigenen Server — Sie haben vollständige Kontrolle. Für gehostete Instanzen: in der EU, in Rechenzentren von Hetzner. Es gibt keinen Datenverkauf, keine Analytics-Weitergabe an Dritte."
             },
             {
               "q": "Gibt es eine mobile App?",
@@ -3145,8 +3145,8 @@
       ],
       "ctaCloud": {
         "title": "Direkt loslegen",
-        "description": "Die Cloud-Version ist verfügbar — gehostet in der Schweiz. Oder Self-Hosting mit vollständiger Datenkontrolle.",
-        "tryFree": "Kostenlos testen",
+        "description": "Die Cloud-Version startet über eine Warteliste, gehostet in der EU. Oder heute schon selbst hosten, mit vollständiger Datenkontrolle.",
+        "tryFree": "Auf die Warteliste",
         "viewPricing": "Preise ansehen"
       },
       "form": {
@@ -3299,8 +3299,8 @@
         "description": "Brockenhäuser arbeiten oft mit Freiwilligen, haben knappe IT-Budgets und müssen Transparenz gegenüber Förderern nachweisen. Kivvi ist darauf ausgelegt:",
         "stat1Value": "CHF 0",
         "stat1Label": "Lizenzkosten (Open Source)",
-        "stat2Value": "5 min",
-        "stat2Label": "Einarbeitung für Freiwillige",
+        "stat2Value": "Wenige Klicks",
+        "stat2Label": "Für die täglichen Aufgaben",
         "stat3Value": "100%",
         "stat3Label": "Daten in Ihrer Hand"
       },
@@ -3399,9 +3399,9 @@
         "title": "Im Einsatz bei revamp-it — einem der grössten IT-Refurbisher der Schweiz",
         "description": "Seit 2003 nimmt revamp-it Elektronik an, testet, repariert und verkauft weiter. revamp-it ist neben evig einer der zwei Kunden von Kivvi; Annahme, Triage und Wiederverkauf in Kivvi folgen genau dieser Art von Betrieb.",
         "stat1Value": "23+",
-        "stat1Label": "Jahre Erfahrung",
-        "stat2Value": "5'000+",
-        "stat2Label": "Geräte verwaltet",
+        "stat1Label": "Jahre Erfahrung von revamp-it",
+        "stat2Value": "2",
+        "stat2Label": "Betriebe, die Kivvi nutzen",
         "stat3Value": "MIT",
         "stat3Label": "Open Source"
       },

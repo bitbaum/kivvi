@@ -75,7 +75,8 @@ export const COMPARISON_ROWS: readonly ComparisonRow[] = [
   {
     id: "dataInSwitzerland",
     opensource: "byChoice",
-    cloud: "yes",
-    enterprise: "yes",
+    // The managed cloud runs at Hetzner in the EU, not in Switzerland.
+    cloud: "no",
+    enterprise: "byChoice",
   },
 ];
