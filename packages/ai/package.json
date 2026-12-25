@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",
-    "@bitbaum/ai-kit": "^1.41.0",
-    "@bitbaum/chatkit": "^0.57.0",
+    "@bitbaum/ai-kit": "^1.42.0",
+    "@bitbaum/chatkit": "^0.58.0",
     "@kivvi/core": "workspace:*",
     "@kivvi/database": "workspace:*",
     "decimal.js": "^10.4.3",
