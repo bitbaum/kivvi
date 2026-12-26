@@ -26,7 +26,7 @@ Target audience: technical founder or DevOps engineer doing first deployment.
 - **Node 20** and **pnpm 9** (local build) or Docker (container build)
 - **PostgreSQL 14+** — Neon serverless or self-hosted
 - **SMTP credentials** — Brevo free tier works (password resets, invoice emails)
-- **At least one AI API key** — Groq, xAI, or OpenRouter free tier, Anthropic (paid), or a self-hosted Ollama (AI command bar requires this; all other ERP features work without it)
+- **At least one AI API key** — Groq or OpenRouter (free models), or a self-hosted Ollama; xAI and Anthropic bill per call and are asked only on a company's own key (AI command bar requires this; all other ERP features work without it)
 - A domain name with DNS pointed at your deployment target
 
 ---

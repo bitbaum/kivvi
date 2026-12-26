@@ -5,6 +5,7 @@ export { OpenRouterProvider } from "./openrouter";
 export { XaiProvider } from "./xai";
 export { OpenAICompatibleProvider } from "./openai-compatible";
 
+import { OpenAICompatibleProvider } from "./openai-compatible";
 import type { AIProvider, ChatRequest, ChatResponse } from "../types";
 import { AnthropicProvider, ANTHROPIC_MODELS } from "./anthropic";
 import { GroqProvider } from "./groq";
@@ -20,6 +21,11 @@ export interface ProviderConfig {
   apiKey?: string;
   baseUrl?: string;
   model?: string;
+  /**
+   * The key is the company's own, not the platform's. A person's own key pays
+   * for itself, so the money rule does not refuse a paid model on it.
+   */
+  ownKey?: boolean;
 }
 
 /**
@@ -168,7 +174,7 @@ export function getAllModels(): ModelConfig[] {
   return models;
 }
 
-export async function createProvider(config: ProviderConfig): Promise<AIProvider> {
+async function buildProvider(config: ProviderConfig): Promise<AIProvider> {
   switch (config.type) {
     case "groq":
       if (!config.apiKey) throw new Error("Groq API key required");
@@ -195,6 +201,12 @@ export async function createProvider(config: ProviderConfig): Promise<AIProvider
     default:
       throw new Error(`Unknown provider: ${config.type}`);
   }
+}
+
+export async function createProvider(config: ProviderConfig): Promise<AIProvider> {
+  const provider = await buildProvider(config);
+  if (config.ownKey && provider instanceof OpenAICompatibleProvider) provider.ownKey = true;
+  return provider;
 }
 
 /**
@@ -287,6 +299,7 @@ interface Candidate {
   type: ProviderType;
   apiKey?: string;
   baseUrl?: string;
+  ownKey?: boolean;
   defaultModel: string;
   /** An explicit caller preference, honoured over `defaultModel`. */
   model?: string;
@@ -315,7 +328,10 @@ function orderedCandidates(
       // itself — the one place a stale model id is guaranteed to matter.
       defaultModel: GROQ_DEFAULT_MODEL,
     },
-    { type: "xai", apiKey: env.XAI_API_KEY, defaultModel: "grok-3-mini" },
+    // xAI bills for every call: a paid link, like Anthropic below. It sat in
+    // the free part of this chain until 2026-12-26, tried second on every
+    // outage of Groq. Kivvi asks free models only until somebody pays.
+    { type: "xai", apiKey: env.XAI_API_KEY, defaultModel: "grok-3-mini", paid: true },
     {
       type: "openrouter",
       apiKey: env.OPENROUTER_API_KEY,
@@ -360,6 +376,7 @@ function orderedCandidates(
         type: preferred.type,
         apiKey: preferred.apiKey,
         baseUrl: preferred.baseUrl,
+        ownKey: preferred.ownKey,
         defaultModel: preferred.model || "",
         model: preferred.model,
       },
@@ -388,6 +405,7 @@ export async function createProviderWithFallback(
         type: candidate.type,
         apiKey: candidate.apiKey,
         baseUrl: candidate.baseUrl,
+        ownKey: candidate.ownKey,
       });
 
       // Validate the connection (checks API key validity / server reachability).
@@ -462,6 +480,7 @@ export async function chatWithFallback(
         type: candidate.type,
         apiKey: candidate.apiKey,
         baseUrl: candidate.baseUrl,
+        ownKey: candidate.ownKey,
       });
       const modelId = candidate.model || candidate.defaultModel;
       // No `validateConnection` here on purpose. The completion below is a

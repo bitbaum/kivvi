@@ -208,9 +208,11 @@ in `packages/core/src/domain/number-sequences.ts`.
   function, register it in `tools/index.ts`, add it to `getToolsForPermissions()`.
   Actions are audited in `aiActionAudit`.
 
-Without a per-company preference the AI provider chain is Groq → xAI →
-OpenRouter → Ollama, free-only; Anthropic is appended only when `ALLOW_PAID_AI`
-is set.
+Without a per-company preference the AI provider chain is Groq → OpenRouter →
+Ollama, free models only (decided 2026-12-26). xAI and Anthropic bill for every
+call and are asked only on a company's own key, which pays for itself. The
+requests go through `@bitbaum/ai-kit`, whose money rule refuses a paid model on
+the platform's keys.
 
 ## Kivitendo CSV import
 

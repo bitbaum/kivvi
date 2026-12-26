@@ -1,4 +1,5 @@
 import type { AIModel } from "../types";
+import { freeChain } from "@bitbaum/ai-kit";
 import { OpenAICompatibleProvider } from "./openai-compatible";
 
 export class OpenRouterProvider extends OpenAICompatibleProvider {
@@ -52,7 +53,8 @@ export class OpenRouterProvider extends OpenAICompatibleProvider {
     },
   ];
 
-  protected baseUrl = "https://openrouter.ai/api/v1";
+  // The vendor's address has one home: the shared AI package.
+  protected baseUrl = freeChain("KIVVI").find((p) => p.id === "openrouter")!.baseUrl;
   private apiKey: string;
 
   constructor(apiKey: string) {
