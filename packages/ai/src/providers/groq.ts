@@ -1,9 +1,10 @@
 import type { AIModel } from "../types";
+import { freeChain } from "@bitbaum/ai-kit";
 import { OpenAICompatibleProvider } from "./openai-compatible";
 
 /**
  * Groq provider — fast inference platform with free tier.
- * Uses OpenAI-compatible API at https://api.groq.com/openai/v1.
+ * Uses Groq's OpenAI-compatible API.
  * Free tier: generous rate limits on open-source models.
  */
 export class GroqProvider extends OpenAICompatibleProvider {
@@ -46,7 +47,8 @@ export class GroqProvider extends OpenAICompatibleProvider {
     },
   ];
 
-  protected baseUrl = "https://api.groq.com/openai/v1";
+  // The vendor's address has one home: the shared AI package.
+  protected baseUrl = freeChain("KIVVI").find((p) => p.id === "groq")!.baseUrl;
   private apiKey: string;
 
   constructor(apiKey: string) {

@@ -350,6 +350,7 @@ export async function POST(request: NextRequest) {
           ? {
               type: selectedProvider,
               apiKey: getApiKey(selectedProvider),
+              ownKey: Boolean(ownKey),
               baseUrl: selectedProvider === "ollama" ? process.env.OLLAMA_BASE_URL : undefined,
               model: selectedModel,
             }

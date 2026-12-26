@@ -90,7 +90,7 @@ Engineering contract in [`AGENTS.md`](AGENTS.md).
 | Database   | PostgreSQL + Drizzle ORM                         | Full SQL control, best TS inference, no codegen                             |
 | Money      | `decimal.js`                                     | `0.1 + 0.2 !== 0.3` in IEEE 754; financial software cannot use floats       |
 | Auth       | NextAuth.js v5                                   | Credentials provider, JWT strategy                                          |
-| AI         | Groq · xAI · OpenRouter · Ollama · Anthropic     | Configurable per company; free-tier chain first, Anthropic opt-in (paid)    |
+| AI         | Groq · xAI · OpenRouter · Ollama · Anthropic     | Configurable per company; free models on the platform's keys, paid ones on a company's own key    |
 | UI         | Tailwind + shadcn/ui + Radix                     | CSS variables as the only design SSOT; semantic tokens everywhere           |
 | Validation | Zod                                              | Schema = SSOT for validation _and_ types                                    |
 | Hosting    | Self-hosted (Docker · any Linux VPS)             | Runs on our own Hetzner box behind Caddy; portable to any host              |

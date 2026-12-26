@@ -1,3 +1,10 @@
+import {
+  complete,
+  completeStream,
+  type ChatMessage,
+  type CompleteOptions,
+  type Link,
+} from "@bitbaum/ai-kit";
 import { toolParametersJsonSchema } from "./tool-schema";
 import type {
   AIProvider,
@@ -10,9 +17,17 @@ import type {
   ToolCall,
 } from "../types";
 
+/** The name the key travels under inside one call; never read from the real environment. */
+const KEY_NAME = "KIVVI_PROVIDER_KEY";
+// A turn with tools and 4096 tokens of answer: longer than the package's 30 s default.
+const TURN_TIMEOUT_MS = 60_000;
+
 /**
  * Abstract base class for OpenAI-compatible API providers.
  * Shared by OpenRouter, xAI (Grok), and any future OpenAI-compatible provider.
+ *
+ * The requests themselves are `@bitbaum/ai-kit`'s (`complete`, `completeStream`):
+ * this class says who is asked and translates the answer into Kivvi's types.
  */
 export abstract class OpenAICompatibleProvider implements AIProvider {
   abstract id: string;
@@ -21,6 +36,9 @@ export abstract class OpenAICompatibleProvider implements AIProvider {
   abstract models: AIModel[];
 
   protected abstract baseUrl: string;
+
+  /** The key is the company's own (`ProviderConfig.ownKey`): it pays for itself. */
+  ownKey = false;
   protected abstract getHeaders(): Record<string, string>;
 
   /**
@@ -53,115 +71,113 @@ export abstract class OpenAICompatibleProvider implements AIProvider {
     }
   }
 
-  async chat(request: ChatRequest): Promise<ChatResponse> {
-    const response = await fetch(`${this.baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: this.getHeaders(),
-      body: JSON.stringify({
-        model: request.model || this.models[0].id,
-        messages: this.formatMessages(request.messages, request.systemPrompt),
-        tools: request.tools?.map((t) => this.formatTool(t)),
-        temperature: request.temperature || 0.7,
-        max_tokens: request.maxTokens || 4096,
-      }),
-    });
+  /**
+   * This provider and one of its models, described the way the shared AI
+   * package describes a vendor.
+   *
+   * `paid` is what makes the fleet's money rule apply here (decided
+   * 2026-12-26: Kivvi asks free models only until somebody pays). A model this
+   * provider lists with a price, and a routed id without `:free`, are paid;
+   * the package then refuses them unless the app is opted in, with a sentence
+   * that says so. Vendors that always bill (xAI) the package knows by address.
+   */
+  private link(model: string): Link {
+    const known = this.models.find((m) => m.id === model);
+    const priced = (known?.costPer1kInput ?? 0) > 0 || (known?.costPer1kOutput ?? 0) > 0;
+    const routedPaid =
+      this.type === "openrouter" && !model.endsWith(":free") && model !== "openrouter/free";
+    return {
+      provider: {
+        id: this.id,
+        baseUrl: this.baseUrl,
+        keyEnv: KEY_NAME,
+        models: this.models.map((m) => m.id),
+        dailyTokens: 0,
+        ...(this.ownKey ? { byok: true } : priced || routedPaid ? { paid: true } : {}),
+      },
+      model,
+    };
+  }
 
-    if (!response.ok) {
-      const error = await response.text();
-      throw new Error(`${this.name} error: ${error}`);
+  /** One request, in the package's terms: its HTTP, its time limit, its reading of failures and limits. */
+  private turn(request: ChatRequest): CompleteOptions & { messages: ChatMessage[] } {
+    const { Authorization, "Content-Type": _contentType, ...extraHeaders } = this.getHeaders();
+    const tools = request.tools?.map((t) => this.formatTool(t));
+    return {
+      messages: this.formatMessages(request.messages, request.systemPrompt) as ChatMessage[],
+      app: "KIVVI",
+      feature: "chat",
+      chain: [this.link(request.model || this.models[0].id)],
+      env: {
+        ...(typeof process === "undefined" ? {} : process.env),
+        [KEY_NAME]: (Authorization ?? "").replace(/^Bearer\s+/i, ""),
+      },
+      ...(tools?.length ? { tools } : {}),
+      // Native tool calls only, as before: the engine's tool loop reads those.
+      toolProtocol: "native",
+      temperature: request.temperature || 0.7,
+      maxTokens: request.maxTokens || 4096,
+      timeoutMs: TURN_TIMEOUT_MS,
+      ...(Object.keys(extraHeaders).length ? { extraHeaders } : {}),
+    };
+  }
+
+  async chat(request: ChatRequest): Promise<ChatResponse> {
+    const result = await complete(this.turn(request));
+    const raw = result.raw as {
+      model?: string;
+      usage?: { prompt_tokens?: number; completion_tokens?: number };
+      choices?: Array<{ finish_reason?: string }>;
+    } | null;
+    const toolCalls: ToolCall[] = result.toolCalls.map((tc) => ({
+      id: tc.id,
+      name: tc.name,
+      arguments: JSON.parse(tc.args || "{}"),
+    }));
+
+    // An HTTP 200 carrying no content is a FAILURE, not an answer: a caller
+    // stored the empty string, showed it, or dropped to a regex fallback with
+    // no error to explain why. Throwing is what lets the chain above demote
+    // to the next provider. The exception is a TOOL-CALL turn, where empty
+    // text is correct: the model's output is the call, not prose.
+    if (result.text.trim() === "" && toolCalls.length === 0) {
+      const reason = raw?.choices?.[0]?.finish_reason;
+      throw new Error(
+        `${this.name}: 200 with empty content — the model produced no output` +
+          (reason ? ` (finish_reason: ${reason})` : ""),
+      );
     }
 
-    const data = await response.json();
-    return this.parseResponse(data);
+    return {
+      content: result.text,
+      toolCalls: toolCalls.length > 0 ? toolCalls : undefined,
+      model: raw?.model ?? result.link.model,
+      usage: {
+        inputTokens: raw?.usage?.prompt_tokens || 0,
+        outputTokens: raw?.usage?.completion_tokens || 0,
+      },
+    };
   }
 
   async *streamChat(request: ChatRequest): AsyncIterable<StreamChunk> {
-    const body = {
-      model: request.model || this.models[0].id,
-      messages: this.formatMessages(request.messages, request.systemPrompt),
-      tools: request.tools?.map((t) => this.formatTool(t)),
-      temperature: request.temperature || 0.7,
-      max_tokens: request.maxTokens || 4096,
-      stream: true,
-    };
-
-    const response = await fetch(`${this.baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: this.getHeaders(),
-      body: JSON.stringify(body),
-    });
-
-    if (!response.ok) {
-      const error = await response.text();
-      throw new Error(`${this.name} error: ${error}`);
-    }
-
-    const reader = response.body?.getReader();
-    if (!reader) throw new Error("No response body");
-
-    const decoder = new TextDecoder();
-    let buffer = "";
     let hasActiveToolCall = false;
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split("\n");
-      buffer = lines.pop() || "";
-
-      for (const line of lines) {
-        if (line.startsWith("data: ")) {
-          const data = line.slice(6).trim();
-          if (!data) continue;
-          if (data === "[DONE]") {
-            // If a tool call was in progress, close it before done
-            if (hasActiveToolCall) {
-              yield { type: "tool_call_end" };
-              hasActiveToolCall = false;
-            }
-            yield { type: "done" };
-            continue;
-          }
-
-          try {
-            const parsed = JSON.parse(data);
-            const delta = parsed.choices?.[0]?.delta;
-            const finishReason = parsed.choices?.[0]?.finish_reason;
-
-            if (delta?.content) {
-              yield { type: "text", content: delta.content };
-            }
-
-            if (delta?.tool_calls) {
-              for (const tc of delta.tool_calls) {
-                if (tc.function?.name) {
-                  // New tool call starting — close previous if any
-                  if (hasActiveToolCall) {
-                    yield { type: "tool_call_end" };
-                  }
-                  hasActiveToolCall = true;
-                  yield {
-                    type: "tool_call_start",
-                    toolCall: { id: tc.id, name: tc.function.name },
-                  };
-                }
-                if (tc.function?.arguments) {
-                  yield { type: "tool_call_delta", content: tc.function.arguments };
-                }
-              }
-            }
-
-            // Close tool call when finish_reason indicates completion
-            if (finishReason && hasActiveToolCall) {
-              yield { type: "tool_call_end" };
-              hasActiveToolCall = false;
-            }
-          } catch {
-            // Skip invalid JSON
-          }
+    for await (const delta of completeStream(this.turn(request))) {
+      if (delta.type === "text") {
+        yield { type: "text", content: delta.text };
+      } else if (delta.type === "tool") {
+        if (delta.name) {
+          // New tool call starting: close the previous one, if any.
+          if (hasActiveToolCall) yield { type: "tool_call_end" };
+          hasActiveToolCall = true;
+          yield { type: "tool_call_start", toolCall: { id: delta.id, name: delta.name } };
         }
+        if (delta.args) yield { type: "tool_call_delta", content: delta.args };
+      } else {
+        if (hasActiveToolCall) {
+          yield { type: "tool_call_end" };
+          hasActiveToolCall = false;
+        }
+        yield { type: "done" };
       }
     }
   }
@@ -228,52 +244,6 @@ export abstract class OpenAICompatibleProvider implements AIProvider {
         name: tool.name,
         description: tool.description,
         parameters: jsonSchema,
-      },
-    };
-  }
-
-  protected parseResponse(data: any): ChatResponse {
-    const message = data.choices?.[0]?.message;
-    const toolCalls: ToolCall[] = [];
-
-    if (message?.tool_calls) {
-      for (const tc of message.tool_calls) {
-        toolCalls.push({
-          id: tc.id,
-          name: tc.function.name,
-          arguments: JSON.parse(tc.function.arguments || "{}"),
-        });
-      }
-    }
-
-    const content: string = message?.content ?? "";
-
-    // An HTTP 200 carrying no content is a FAILURE, not an answer.
-    //
-    // `content || ""` handed the empty string back as though the model had
-    // spoken, so a caller stored it, showed it, or dropped to a regex fallback
-    // with no error to explain why. Models return exactly this shape after
-    // spending their whole token budget on hidden reasoning, and a vendor
-    // having a moment returns it too. Throwing is what lets the chain above
-    // demote to the next provider instead of accepting silence as a reply.
-    //
-    // The exception is a TOOL-CALL turn, where empty text is correct and
-    // expected: the model's output is the call, not prose.
-    if (content.trim() === "" && toolCalls.length === 0) {
-      const reason = data.choices?.[0]?.finish_reason;
-      throw new Error(
-        `${this.name}: 200 with empty content — the model produced no output` +
-          (reason ? ` (finish_reason: ${reason})` : ""),
-      );
-    }
-
-    return {
-      content,
-      toolCalls: toolCalls.length > 0 ? toolCalls : undefined,
-      model: data.model,
-      usage: {
-        inputTokens: data.usage?.prompt_tokens || 0,
-        outputTokens: data.usage?.completion_tokens || 0,
       },
     };
   }

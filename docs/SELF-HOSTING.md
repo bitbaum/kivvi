@@ -74,7 +74,7 @@ Without these, the app runs but users cannot reset their passwords.
 # Groq (free tier, first in the fallback chain)
 GROQ_API_KEY=gsk_...
 
-# xAI Grok (free tier)
+# xAI Grok (bills per call: used only as a company's own key)
 XAI_API_KEY=xai-...
 
 # OpenRouter (multi-model, free models by default)
