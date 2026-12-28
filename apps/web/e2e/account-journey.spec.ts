@@ -285,7 +285,14 @@ test("every way in works on AccountKit's screens, and the AI key stays secret", 
     for (const title of ["Passkeys", "Two-factor sign-in"]) {
       await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
     }
-    await expect(page.getByRole("button", { name: /delete/i }).first()).toBeVisible();
+    // Folded behind its own line, and dead until the word is typed: deletion is
+    // within reach, and one press does not do it.
+    await page.locator("summary", { hasText: "Delete my account" }).click();
+    const remove = button(page, "Delete my account");
+    await expect(remove).toBeVisible();
+    await expect(remove).toBeDisabled();
+    await page.locator("#acct-confirm-delete").fill("delete");
+    await expect(remove).toBeEnabled();
     await signOut(page);
   });
 
