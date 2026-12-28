@@ -2,7 +2,7 @@
 title: "Die Kreislaufwirtschaft hat ein Software-Problem"
 tag: "Einblicke"
 readTime: "12 min"
-excerpt: "62 Millionen Tonnen Elektroschrott jährlich. Ein Markt von EUR 102 Milliarden. Regulierung, die ab 2026 greift. Und kein ERP, das den Kreislauf wirklich abbildet."
+excerpt: "Ein wachsender Markt für Secondhand und Refurbishing. Regulierung, die ab 2026 greift. Und kein ERP, das den Kreislauf wirklich abbildet."
 lead: "Der Markt für Secondhand und Refurbishing wächst. Die Regulierung verschärft sich. Was fehlt, ist die Software: kein bestehendes ERP deckt den vollständigen Kreislauf von Intake bis Impact-Bericht nativ ab — und das kostet die Branche."
 published: true
 order: 1

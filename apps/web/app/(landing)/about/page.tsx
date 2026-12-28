@@ -77,7 +77,7 @@ export default async function AboutPage() {
           </div>
           <div className="mt-6 flex items-center gap-4">
             <Button asChild variant="secondary">
-              <a href="https://github.com/g-but/kivvi" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/bitbaum/kivvi" target="_blank" rel="noopener noreferrer">
                 <Github className="h-4 w-4" />
                 {t("openSource.githubButton")}
               </a>

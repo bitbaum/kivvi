@@ -18,7 +18,7 @@ export const TIER_META: Record<TierId, TierMeta> = {
     hasBadge: false,
     hasPriceSub: true,
     cta: {
-      href: "https://github.com/g-but/kivvi",
+      href: "https://github.com/bitbaum/kivvi",
       external: true,
       primary: false,
     },

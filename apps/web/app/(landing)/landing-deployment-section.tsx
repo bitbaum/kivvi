@@ -58,7 +58,7 @@ export async function DeploymentOptionsSection() {
           title={t("opensource.title")}
           subtitle={t("opensource.subtitle")}
           description={t("opensource.description")}
-          href="https://github.com/g-but/kivvi"
+          href="https://github.com/bitbaum/kivvi"
           cta={t("opensource.cta")}
           external
         />

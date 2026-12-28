@@ -940,7 +940,7 @@
     "aiFillButton": "Fill with AI",
     "aiFillTitle": "AI Contact Fill",
     "aiFillHint": "Describe the contact in your own words — AI will detect name, email, address etc.",
-    "aiFillPlaceholder": "e.g. «Hans Müller, UBS AG, hans@ubs.com, Zürich, +41 44 234 11 11»",
+    "aiFillPlaceholder": "e.g. «Hans Muster, Muster AG, hans@example.ch, Zürich, +41 44 000 00 00»",
     "aiFillSubmit": "Fill fields",
     "aiFillSuccess": "Fields filled — please review and adjust.",
     "aiFillError": "AI extraction failed",
@@ -1182,7 +1182,7 @@
     "addAccount": "Add Account",
     "editAccount": "Edit Account",
     "seedAccounts": "Seed Swiss KMU Accounts",
-    "seedConfirm": "Do you want to seed the Swiss KMU chart of accounts? This will create 227 standard accounts.",
+    "seedConfirm": "Do you want to seed the Swiss KMU chart of accounts? This will create 139 standard accounts.",
     "seedSuccess": "{count} accounts were created.",
     "accountsConfigured": "{count} accounts configured",
     "noAccounts": "No accounts found",
@@ -2574,7 +2574,7 @@
     "passwordMismatch": "Passwords do not match",
     "businessOnAutopilot": "ERP for the Circular Economy",
     "features": {
-      "aiInvoices": "AI intake: «50 laptops from UBS donation» — done",
+      "aiInvoices": "AI intake: «50 laptops from a company donation» — done",
       "bankMatching": "Individual items with condition, repair costs and history",
       "paymentReminders": "Donation receipts and impact report at the click of a button",
       "qrBills": "Swiss QR-bills and VAT natively supported",
@@ -2681,7 +2681,7 @@
     "willCreate": {
       "title": "This will automatically create:",
       "accounts": "139 Swiss KMU chart of accounts",
-      "sequences": "11 number sequences (invoices, quotes, orders, etc.)",
+      "sequences": "14 number sequences (invoices, quotes, orders, etc.)",
       "warehouse": "Default warehouse \"Hauptlager\"",
       "fiscalYear": "Fiscal year {year} with 12 monthly periods"
     },
@@ -2744,7 +2744,7 @@
     "freeModelsRateLimit": "Free models have rate limits. Local models require Ollama running.",
     "suggestions": {
       "repairQueue": "What's in the repair queue today?",
-      "intakeDonation": "Intake 5 donated ThinkPads from UBS",
+      "intakeDonation": "Intake 5 ThinkPads donated by a company",
       "itemsReadyForSale": "How many items are ready for sale?",
       "unpaidInvoices": "Show unpaid invoices"
     },
@@ -2781,7 +2781,7 @@
     "heroTitle": "The operating system for the circular economy.",
     "heroTitleHighlight": "From intake to sale — everything in one place.",
     "heroBadge": "Open source · Swiss-native · Circular economy ERP",
-    "heroTagline": "50 donated laptops? Logged in 30 seconds.",
+    "heroTagline": "50 donated laptops? Logged with one sentence.",
     "heroDescription": "Kivvi is the ERP for businesses giving goods a second life: thrift stores, IT refurbishers, repair cafés, vintage shops. Per-item tracking, AI quick entry, Swiss QR invoices — all in one system.",
     "heroCta": "Request Demo",
     "heroCtaSecondary": "Try it yourself",
@@ -2792,12 +2792,10 @@
     "for4": "Repair cafés & workshops",
     "for5": "Upcycling studios",
     "for6": "All circular economy businesses",
-    "originTitle": "Proven in real operations.",
-    "originStory": "Kivvi is an open-source ERP for circular-economy businesses: intake without a purchase price, condition grading, repair queues and resale. It has two customers today: revamp-it, one of Switzerland's largest IT refurbishers (taking in, testing, repairing and reselling electronics since 2003), and evig.",
-    "originStat1": "Since 2003",
-    "originStat1Label": "Hands-on experience",
-    "originStat2": "2",
-    "originStat2Label": "Businesses running it",
+    "originTitle": "Built for real operations.",
+    "originStory": "Kivvi is an open-source ERP for circular-economy businesses: intake without a purchase price, condition grading, repair queues and resale. It is being built along the workflows and the exported ERP data of revamp-it, an IT refurbisher in Zurich, and for evig. The rollout at both is being prepared.",
+    "originStat1": "3",
+    "originStat1Label": "Languages: DE, FR, EN",
     "originStat3": "Open Source",
     "originStat3Label": "MIT License",
     "originStat4": "CHF 0",
@@ -2808,7 +2806,7 @@
     "scenario1Text": "A company drops off 50 retired laptops. You type '50 Lenovo ThinkPad' and hit enter. 50 items tracked, QR labels ready to print, donation receipt generated.",
     "scenario2Time": "Wednesday, 2pm",
     "scenario2Title": "Testing & repair",
-    "scenario2Text": "Volunteer Maria opens laptop #23. Battery: 78%. Screen: scratch. Condition: Fair. New battery: CHF 40. Logged in 30 seconds — repair costs flow directly into margin calculation.",
+    "scenario2Text": "Volunteer Maria opens laptop #23. Battery: 78%. Screen: scratch. Condition: Fair. New battery: CHF 40. Logged — repair costs flow directly into margin calculation.",
     "scenario3Time": "Friday, 4pm",
     "scenario3Title": "Sale & impact",
     "scenario3Text": "Customer walks in. CHF 80 instead of CHF 135 — guide price, adjusted to their budget. Scan QR. Done. Dashboard shows: CHF 30 margin, 25 kg e-waste avoided.",
@@ -2880,12 +2878,11 @@
           "name": "Cloud",
           "price": "CHF 49",
           "priceSub": "per month",
-          "badge": "Recommended",
+          "badge": "Planned",
           "tagline": "Ideal for businesses without their own IT infrastructure",
           "bullets": [
             "Hosted in the EU (Hetzner)",
             "Automatic updates, backups and monitoring",
-            "Email support within 48 hours",
             "Opening from a waiting list"
           ],
           "ctaLabel": "Join the waiting list"
@@ -2939,15 +2936,11 @@
           },
           {
             "question": "Can I switch from self-hosting to cloud?",
-            "answer": "Yes, we support migration from a self-hosted instance to our cloud. Reach out and we'll help move your data."
+            "answer": "The cloud is planned and has not started yet (see the roadmap). Once it runs, we will help move your data from a self-hosted instance."
           },
           {
             "question": "Is there a free trial of the cloud version?",
             "answer": "Not yet. The cloud version opens from a waiting list; join it and we will tell you when it starts. Self-hosting is free today."
-          },
-          {
-            "question": "What payment methods do you accept?",
-            "answer": "We accept TWINT, credit card, and bank transfer (QR invoice)."
           }
         ]
       },
@@ -2978,7 +2971,7 @@
             },
             {
               "q": "Can I self-host Kivvi?",
-              "a": "Yes, Kivvi is designed for self-hosting. You need a server with PostgreSQL and Node.js. Setup takes about an hour for technically capable people. Your data stays fully under your control — no cloud provider has access. For businesses without their own IT we offer hosted instances."
+              "a": "Yes, Kivvi is designed for self-hosting. You need a server with PostgreSQL and Node.js. Setup takes about an hour for technically capable people. Your data stays fully under your control — no cloud provider has access. For businesses without their own IT a hosted cloud is planned; there is a waiting list for it (see the roadmap)."
             },
             {
               "q": "Who is Kivvi for?",
@@ -3038,7 +3031,7 @@
             },
             {
               "q": "How does Kivvi calculate impact (CO₂, devices)?",
-              "a": "The impact dashboard calculates three core metrics: number of items in new use (devices saved), CO₂ savings in kg (count × category-specific factor, e.g. laptop ~300 kg, jeans ~8 kg) and number of people served (transactions). The CO₂ factors are based on lifecycle assessments (Fraunhofer, Ecoinvent). Results can be exported for grant applications."
+              "a": "The impact dashboard calculates three core metrics: number of items in new use (devices saved), CO₂ savings in kg (count × category-specific factor, e.g. laptop 300 kg, a piece of clothing 20 kg) and number of people served (transactions). The CO₂ factors are preset guide values that each business can adjust in its settings. Results can be exported for grant applications."
             },
             {
               "q": "What are donation receipts and how does Kivvi generate them?",
@@ -3060,7 +3053,7 @@
           "questions": [
             {
               "q": "How long does setup take?",
-              "a": "Initial setup takes about 10 minutes: company name, address, VAT number, default VAT rate, bank IBAN. Kivvi then automatically creates the Swiss SME chart of accounts (227 accounts), 11 number sequences (invoices, quotes, etc.), and the default warehouse. You can start right away. A full migration from Kivitendo with historical data takes 1–4 hours depending on data volume."
+              "a": "Initial setup takes about 10 minutes: company name, address, VAT number, default VAT rate, bank IBAN. Kivvi then automatically creates the Swiss SME chart of accounts (139 accounts), 14 number sequences (invoices, quotes, etc.), and the default warehouse. You can start right away. A full migration from Kivitendo with historical data takes 1–4 hours depending on data volume."
             },
             {
               "q": "Can I import data from Excel?",
@@ -3102,7 +3095,7 @@
             },
             {
               "q": "Where is my data stored?",
-              "a": "With self-hosting: on your own server — you have full control. For hosted instances: in the EU, in Hetzner data centres. There is no data sale, no analytics passed to third parties."
+              "a": "With self-hosting: on your own server — you have full control. For hosted instances: in the EU, in Hetzner data centres. There is no data sale, no analytics passed to third parties. What you write into the AI entry goes to a model provider outside the EU (Groq or OpenRouter) to be answered; details are in the privacy policy."
             },
             {
               "q": "Is there a mobile app?",
@@ -3395,13 +3388,13 @@
         "guideLink": "Read the migration guide"
       },
       "proof": {
-        "label": "Proven in production",
-        "title": "Used by revamp-it — one of Switzerland's largest IT refurbishers",
-        "description": "Since 2003 revamp-it has accepted, tested, repaired, and resold electronics. It is one of Kivvi's two customers, with evig; Kivvi's intake, triage and resale workflows follow that kind of operation.",
-        "stat1Value": "23+",
-        "stat1Label": "Years of revamp-it's experience",
-        "stat2Value": "2",
-        "stat2Label": "Businesses running Kivvi",
+        "label": "Built from practice",
+        "title": "Built along the workflows of revamp-it, an IT refurbisher in Zurich",
+        "description": "revamp-it accepts, tests, repairs and resells electronics. Kivvi's intake, triage and resale workflows follow that kind of operation. Replacing revamp-it's current ERP with Kivvi is being prepared.",
+        "stat1Value": "CHF 0",
+        "stat1Label": "License costs",
+        "stat2Value": "3",
+        "stat2Label": "Languages: DE, FR, EN",
         "stat3Value": "MIT",
         "stat3Label": "Open source"
       },
@@ -3509,12 +3502,12 @@
       "title": "Your business on autopilot",
       "subtitle": "AI-assisted input for everyday work",
       "exampleLabel": "You type: ",
-      "exampleInput": "\"50 ThinkPad T14 from a UBS donation, condition fair\"",
+      "exampleInput": "\"50 ThinkPad T14 from a company donation, condition fair\"",
       "exampleAction": "→ 50 items recorded · donation receipt generated · QR labels ready to print",
       "feature1": "Natural-language entry: type what's happening — Kivvi handles the rest",
-      "feature2": "Bulk intake: hundreds of items recorded in minutes, not hours",
+      "feature2": "Bulk intake: many identical items recorded with one sentence",
       "feature3": "Automatic descriptions and categorisation",
-      "feature4": "Smart price suggestions based on condition and market"
+      "feature4": "Runs on Groq or OpenRouter, with your own key, or locally with Ollama"
     },
     "deployment": {
       "title": "How you run Kivvi",
@@ -3526,7 +3519,7 @@
       },
       "cloud": {
         "title": "Cloud",
-        "subtitle": "Managed · Coming soon",
+        "subtitle": "Managed · Planned",
         "description": "We operate, you use. No infrastructure, no updates. Ideal for businesses without IT resources.",
         "cta": "Waitlist"
       },
@@ -3827,8 +3820,8 @@
       },
       "team": {
         "title": "Who builds Kivvi?",
-        "paragraph1": "Kivvi is built by a team that has worked in the circular economy for years — in practice, not just in theory. The requirements don't come from market analyses but from real operations: broken laptops, donation bins, workshop logs, quarterly numbers.",
-        "paragraph2": "That's what makes Kivvi different: when a new feature is built, we know why it's needed — because we had the problem ourselves.",
+        "paragraph1": "Kivvi is built by bitbaum, along the workflows of real circular businesses. The requirements don't come from market analyses but from operations: broken laptops, donation bins, workshop logs, quarterly numbers.",
+        "paragraph2": "That's what makes Kivvi different: behind every new feature there is a workflow from such a business.",
         "paragraph3": "Community contributors are welcome. If you work in a circular business and have ideas to make Kivvi better — we listen.",
         "ctaContact": "Get in touch",
         "ctaCircularEconomy": "Understand the circular economy"
@@ -3880,19 +3873,19 @@
           "key": "bexio",
           "name": "Bexio",
           "note": "Swiss SME standard",
-          "verdict": "100,000+ Swiss SMEs, QR invoices, CAMT — accounting-solid. Fails on the foundational assumption: stock is quantity, not individuals. No donations, no condition, no impact. The March 2026 price hike is pushing customers to evaluate."
+          "verdict": "Widely used by Swiss SMEs, QR invoices, CAMT — accounting-solid. Fails on the foundational assumption: stock is quantity, not individuals. No donations, no condition, no impact."
         },
         {
           "key": "odoo",
           "name": "Odoo",
           "note": "All-in-one open-source ERP",
-          "verdict": "Open source, extensible, Odoo 19 with serious AI. But: CHF 5,000–30,000 for a Swiss base setup, then circular workflows from scratch. A motivated partner could build it — would take years."
+          "verdict": "Open source, extensible. But: the Swiss base setup comes first, then circular workflows from scratch."
         },
         {
           "key": "abacus",
           "name": "Abacus",
           "note": "Swiss enterprise",
-          "verdict": "The Swiss accounting standard for mid-sized companies. Implementations from CHF 20,000. No circular-specific functionality — and no incentive to build it for 20-person non-profits."
+          "verdict": "The Swiss accounting standard for mid-sized companies. No circular-specific functionality."
         },
         {
           "key": "kivitendo",
@@ -3948,7 +3941,7 @@
         },
         {
           "feature": "AI input",
-          "desc": "Natural-language entry — \"50 laptops from UBS\""
+          "desc": "Natural-language entry — \"50 laptops from a company donation\""
         },
         {
           "feature": "Open source",
@@ -4010,7 +4003,7 @@
           "status": "live",
           "category": "Accounting",
           "title": "Double-entry accounting (SME chart of accounts)",
-          "desc": "227 accounts, automatic journal entries on invoices, fiscal years, fiscal periods."
+          "desc": "139 accounts, automatic journal entries on invoices, fiscal years, fiscal periods."
         },
         {
           "status": "live",
@@ -4034,7 +4027,7 @@
           "status": "live",
           "category": "AI",
           "title": "AI command bar (Cmd+K)",
-          "desc": "Natural-language entry: \"50 laptops donated by UBS\" — Kivvi handles the rest. Runs on Claude, GPT-4, or locally via Ollama."
+          "desc": "Natural-language entry: \"50 laptops from a company donation\" — Kivvi handles the rest. Runs on Groq or OpenRouter, with your own key also on xAI or Anthropic, or locally via Ollama."
         },
         {
           "status": "live",
@@ -4064,7 +4057,7 @@
           "status": "live",
           "category": "Onboarding",
           "title": "Simplified registration flow",
-          "desc": "Account creation in under 60 seconds. No form overkill."
+          "desc": "Create an account with email, company name and password. No form overkill."
         },
         {
           "status": "live",
@@ -4095,6 +4088,12 @@
           "category": "Webshop",
           "title": "Webshop integration",
           "desc": "Publish items automatically to WooCommerce, Shopify, or your own shop."
+        },
+        {
+          "status": "planned",
+          "category": "Platform",
+          "title": "Kivvi Cloud",
+          "desc": "Hosted instances in the EU for businesses without their own IT, planned at CHF 49 per month. Today there is a waiting list."
         },
         {
           "status": "live",
@@ -4186,7 +4185,7 @@
       },
       "metadata": {
         "title": "Knowledge for circular businesses — Kivvi knowledge base",
-        "description": "Practical knowledge on condition grading, impact measurement, donation receipts, and QR invoices — developed from running one of Switzerland's largest IT refurbishers.",
+        "description": "Practical knowledge on condition grading, impact measurement, donation receipts, and QR invoices — developed along the workflows of circular businesses.",
         "knowledgeBaseSuffix": "Kivvi knowledge base"
       }
     },
@@ -4215,11 +4214,11 @@
           "Troubleshooting and security",
           "Responding to support enquiries"
         ],
-        "noAdvertising": "We do not use your data for advertising and do not share it with third parties."
+        "noAdvertising": "We do not use your data for advertising and do not sell it. It is passed on only to the services named in section 4, as far as running the service requires."
       },
       "section4": {
-        "title": "4. Storage location and hosting",
-        "text": "All data is stored on servers in Switzerland or the EU. For self-hosted installations, the choice of storage location lies with the operator of that instance."
+        "title": "4. Storage location, hosting and recipients",
+        "text": "The database is on a server in the EU (Hetzner). This data leaves it: what you write into the AI entry or the AI chat goes, together with the business data needed to answer, to a model provider: Groq or OpenRouter (both USA) or, if your company stores its own key, the provider chosen there (Groq, xAI, OpenRouter, Anthropic or your own Ollama server). System emails, such as sign-in links, invitations and documents you send, go out through Resend, with Brevo as a fallback. If you sign in with OrangeCat or the shared bitbaum sign-in, that sign-in service learns of it. For self-hosted installations, the choice of storage location and providers lies with the operator of that instance."
       },
       "section5": {
         "title": "5. Retention period",
