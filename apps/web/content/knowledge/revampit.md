@@ -3,7 +3,7 @@ title: "revamp-it Zürich: Das Referenzmodell für IT-Kreislaufwirtschaft"
 tag: "Kundentypen"
 readTime: "9 min"
 excerpt: "Wie Zürichs bekanntester IT-Refurbisher jährlich tausende Geräte rettet, Freiwillige koordiniert und Impact transparent macht — und warum revamp-it das Referenzmodell für Kivvi ist."
-lead: "revamp-it ist Zürichs bekanntester IT-Refurbisher: seit über 20 Jahren retten Freiwillige und bezahlte Mitarbeitende tausende Geräte vor der Entsorgung, statten sie mit Linux aus und geben sie zu fairen Preisen weiter. revamp-it ist neben evig einer der zwei Kunden von Kivvi — und das Referenzmodell dafür, wie ein modernes ERP für die Kreislaufwirtschaft aussehen muss."
+lead: "revamp-it ist Zürichs bekanntester IT-Refurbisher: seit über 20 Jahren retten Freiwillige und bezahlte Mitarbeitende tausende Geräte vor der Entsorgung, statten sie mit Linux aus und geben sie zu fairen Preisen weiter. Kivvi wird entlang der Abläufe von revamp-it gebaut — das Referenzmodell dafür, wie ein modernes ERP für die Kreislaufwirtschaft aussehen muss."
 published: true
 order: 8
 ---
@@ -54,23 +54,23 @@ Mittags kommt eine Sozialhilfebezieherin, die einen Laptop für ihre Tochter suc
 
 Die wirtschaftliche Tragfähigkeit hängt direkt daran, wie effizient Geräte durch den Betrieb fliessen. Ein Gerät, das zwei Wochen unbearbeitet im Lager liegt, ist gebundenes Kapital und verpasster Impact. Jede Stunde, die ein Techniker mit Administration statt mit Reparatur verbringt, kostet Geräte.
 
-## Was revamp-it vor Kivvi verwendete
+## Womit revamp-it heute arbeitet
 
-Wie die meisten IT-Refurbisher der ersten Generation setzte revamp-it auf Kivitendo — ein solides Open-Source-ERP für klassischen Handel. Kivitendo kennt Einkauf, Lager, Verkauf. Aber IT-Refurbishing ist kein klassischer Handel.
+Wie die meisten IT-Refurbisher der ersten Generation setzt revamp-it auf Kivitendo — ein solides Open-Source-ERP für klassischen Handel. Kivitendo kennt Einkauf, Lager, Verkauf. Aber IT-Refurbishing ist kein klassischer Handel.
 
 - **Kein Intake-Workflow:** Kivitendo kennt Lieferanten und Einkaufspreise — aber keine Spenden, keine Spendenquittungen, keine Annahmeprozesse ohne Kaufvorgang.
-- **Kein Zustandstracking:** Ob ein Laptop «Gut», «Akku defekt» oder «Für Teile» ist, musste in Freitextfeldern geführt werden — kein Workflow, keine Automatik.
-- **Keine Reparaturqueue:** Wer repariert was? In welchem Stadium? Welche Kosten sind aufgelaufen? Diese Information lebte im Kopf der Techniker.
-- **Impact aus Excel:** Jahresberichte und Förderanträge brauchten Impact-Zahlen, die aus verschiedenen Quellen manuell zusammengestöpselt wurden.
-- **Freiwillige überfordert:** Kivitendo hat eine Lernkurve. Freiwillige, die einmal pro Woche kommen, konnten das System kaum selbstständig bedienen.
+- **Kein Zustandstracking:** Ob ein Laptop «Gut», «Akku defekt» oder «Für Teile» ist, muss in Freitextfeldern geführt werden — kein Workflow, keine Automatik.
+- **Keine Reparaturqueue:** Wer repariert was? In welchem Stadium? Welche Kosten sind aufgelaufen? Diese Information lebt im Kopf der Techniker.
+- **Impact aus Excel:** Jahresberichte und Förderanträge brauchen Impact-Zahlen, die aus verschiedenen Quellen manuell zusammengestöpselt werden.
+- **Freiwillige überfordert:** Kivitendo hat eine Lernkurve. Freiwillige, die einmal pro Woche kommen, können das System kaum selbstständig bedienen.
 
-## Warum revamp-it Kivvi brauchte
+## Was revamp-it von einem ERP braucht
 
-Die Anforderung war klar: ein System, das den gesamten Gerätefluss von der Annahme bis zum Verkauf ohne Medienbrüche abbildet, das Freiwillige ohne Schulung bedienen können, und das Impact-Kennzahlen automatisch erfasst statt manuell zusammenzustellen.
+Die Anforderung ist klar: ein System, das den gesamten Gerätefluss von der Annahme bis zum Verkauf ohne Medienbrüche abbildet, das Freiwillige ohne Schulung bedienen können, und das Impact-Kennzahlen automatisch erfasst statt manuell zusammenzustellen.
 
-Hinzu kam der Schweizer Kontext: QR-Rechnungen, MWST-Besonderheiten für gemeinnützige Betriebe, Spendenquittungen nach Schweizer Recht, CHF mit Rappen-Rundung, KMU-Kontenrahmen. Eine ausländische Software passt hier einfach nicht.
+Hinzu kommt der Schweizer Kontext: QR-Rechnungen, MWST-Besonderheiten für gemeinnützige Betriebe, Spendenquittungen nach Schweizer Recht, CHF mit Rappen-Rundung, KMU-Kontenrahmen. Eine ausländische Software passt hier einfach nicht.
 
-Kivvis Workflows — Intake, Triage, Reparaturzuweisung, Preisgebung, Verkauf, Spendenquittung, Impact-Report — folgen dieser Praxis.
+Kivvis Workflows — Intake, Triage, Reparaturzuweisung, Preisgebung, Verkauf, Spendenquittung, Impact-Report — folgen dieser Praxis. Die Ablösung von Kivitendo bei revamp-it ist in Vorbereitung.
 
 ## Revamp-it als Blaupause
 

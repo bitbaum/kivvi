@@ -54,12 +54,12 @@ export default async function ImpressumPage() {
           <p>
             {t("sourceCodeText")}{" "}
             <a
-              href="https://github.com/g-but/kivvi"
+              href="https://github.com/bitbaum/kivvi"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:underline"
             >
-              github.com/g-but/kivvi
+              github.com/bitbaum/kivvi
             </a>
           </p>
         </div>

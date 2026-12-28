@@ -230,7 +230,7 @@ export default async function RoadmapPage() {
         <p>
           {t("footer.openSourceText")}{" "}
           <a
-            href="https://github.com/g-but/kivvi"
+            href="https://github.com/bitbaum/kivvi"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-foreground hover:underline"
