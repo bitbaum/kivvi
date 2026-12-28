@@ -151,7 +151,11 @@ test("every way in works on AccountKit's screens, and the AI key stays secret", 
     await visit(page, route);
     for (const [name, wanted] of labels) {
       const control = button(page, name);
-      if (wanted) await expect(control, `${route} offers "${name}"`).toBeVisible();
+      // A pattern stands for any provider: since AccountKit 0.43 the shared
+      // sign-in has a button for each one its service publishes, so several
+      // may match. One of them on the page is what is asked here.
+      const seen = typeof name === "string" ? control : control.first();
+      if (wanted) await expect(seen, `${route} offers "${name}"`).toBeVisible();
       else await expect(control, `${route} hides "${name}"`).toHaveCount(0);
     }
   };
