@@ -286,12 +286,14 @@ test("every way in works on AccountKit's screens, and the AI key stays secret", 
       await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
     }
     // Folded behind its own line, and dead until the word is typed: deletion is
-    // within reach, and one press does not do it.
-    await page.locator("summary", { hasText: "Delete my account" }).click();
-    const remove = button(page, "Delete my account");
+    // within reach, and one press does not do it. Inside <main>, because React's
+    // parked copy of the page may still stand beside it (see the AI key above).
+    const live = page.locator("#main-content");
+    await live.locator("summary", { hasText: "Delete my account" }).click();
+    const remove = live.getByRole("button", { name: "Delete my account", exact: true });
     await expect(remove).toBeVisible();
     await expect(remove).toBeDisabled();
-    await page.locator("#acct-confirm-delete").fill("delete");
+    await live.locator("#acct-confirm-delete").fill("delete");
     await expect(remove).toBeEnabled();
     await signOut(page);
   });
